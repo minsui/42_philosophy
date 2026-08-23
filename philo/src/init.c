@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mkim2 <mkim2@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/06/26 16:06:50 by mkim2             #+#    #+#             */
-/*   Updated: 2026/06/26 16:15:48 by mkim2            ###   ########.fr       */
+/*   Created: 2026/08/23 18:39:19 by mkim2             #+#    #+#             */
+/*   Updated: 2026/08/23 18:39:22 by mkim2            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ static int	init_philos(t_data *data)
 		i = 0;
 		while (i < data->num_philos)
 		{
-			pthread_mutex_destory(&data->forks[i]);
+			pthread_mutex_destroy(&data->forks[i]);
 			i++;
 		}
 		free(data->forks);

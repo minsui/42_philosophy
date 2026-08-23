@@ -6,7 +6,7 @@
 /*   By: mkim2 <mkim2@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/23 14:39:39 by mkim2             #+#    #+#             */
-/*   Updated: 2026/06/26 15:59:20 by mkim2            ###   ########.fr       */
+/*   Updated: 2026/08/23 18:41:19 by mkim2            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,5 +46,45 @@ typedef struct s_data
 	pthread_mutex_t	*forks;
 	t_philo			*philos;
 }	t_data;
+
+/* parse.c */
+int		parse_args(int ac, char **av, t_data *data);
+
+/* utils.c */
+int		is_valid_number(char *str);
+int		ft_atol(char *str, long *out);
+
+/* utils_time.c */
+long	get_time_ms(void);
+void	precise_sleep(long duration_ms);
+
+/* init.c */
+int		init_data(t_data *data);
+
+/* actions.c */
+void	take_forks(t_philo *philo);
+void	put_forks(t_philo *philo);
+void	ft_eat(t_philo *philo);
+void	ft_sleep(t_philo *philo);
+
+/* print.c */
+void	print_status(t_philo *philo, char *msg);
+
+/* sync.c */
+int		get_stop(t_data *data);
+void	set_stop(t_data *data);
+
+/* routine.c */
+void	*routine(void *arg);
+
+/* threads.c */
+int		create_threads(t_data *data);
+void	join_threads(t_data *data);
+
+/* monitor.c */
+void	monitor_loop(t_data *data);
+
+/* cleanup.c */
+void	cleanup(t_data *data);
 
 #endif
